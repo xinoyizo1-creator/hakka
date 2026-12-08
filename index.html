@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f2eb" />
+  <meta name="description" content="查詢客語拼音、探索腔調詞彙，並把生活靈感寫成客語歌曲與 AI 音樂提示詞。" />
+  <title>山歌研究所 SongLab — 客語拼音 × 歌曲創作</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="vocab-cards.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="山歌研究所首頁"><span class="brand-mark">山</span><span>山歌研究所<small>SONGLAB · HAKKA CREATIVE STUDIO</small></span></a>
+    <nav class="main-nav" aria-label="主要導覽"><a class="active" href="#dictionary">拼音字典</a><a href="#studio">創作工坊</a><a href="#prompt">AI Prompt</a></nav>
+    <div class="top-actions"><span class="live-dot"></span><span class="build-status">STATIC · READY TO DEPLOY</span><span class="saved-count"><span id="savedCount">0</span> 已收藏</span><button id="exportBtn" class="export-btn">匯出筆記 <span>↗</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span></span> HAKKA LANGUAGE × MUSIC</div><h1>讓客語的聲音，<br><em>唱進新的地方。</em></h1><p>從一個詞開始，找到你的旋律。查拼音、玩靈感，<br class="desktop-only">把想說的話變成一首歌。</p><div class="hero-cta"><a href="#dictionary" class="primary-btn">開始探索 <span>↓</span></a><span class="hero-note">詞彙、靈感、旋律，一處完成。</span></div></div>
+      <div class="hero-art" aria-label="山巒與音樂波形插畫"><div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-caption">唱一段山个故事<br><b>SING A STORY HOME</b></span><span class="art-coord">24°48' N<br>121°00' E</span></div>
+      <div class="hero-index">01 <span>—</span> 03</div>
+    </section>
+    <section class="workspace" id="dictionary">
+      <div class="section-heading"><div><span class="section-kicker">01 / DISCOVER</span><h2>先從一個詞開始<span class="heading-dot">.</span></h2><p>聽見詞語裡的風景，讓它成為你的下一句歌詞。</p></div><div class="dialect-wrap"><label for="dialectSelect">目前腔調</label><select id="dialectSelect" aria-label="選擇客語腔調"><option value="四縣">四縣腔</option><option value="海陸">海陸腔</option><option value="大埔">大埔腔</option><option value="饒平">饒平腔</option><option value="詔安">詔安腔</option></select><span class="select-arrow">⌄</span></div></div>
+      <div class="columns">
+        <section class="dictionary-panel panel" aria-labelledby="dictTitle"><div class="panel-head"><div><span class="mini-label">WORD FINDER</span><h3 id="dictTitle">客語拼音對照</h3></div><span class="result-total"><b id="resultCount">08</b> WORDS</span></div><label class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜尋漢字、拼音或意思…" aria-label="搜尋詞彙" /><kbd>⌘ K</kbd></label><div class="filter-row" role="group" aria-label="詞彙分類"><button class="filter active" data-category="全部">全部 <span>08</span></button><button class="filter" data-category="自然">自然</button><button class="filter" data-category="情感">情感</button><button class="filter" data-category="生活">生活</button></div><div class="word-list" id="wordList" aria-live="polite"></div><div class="dict-foot"><span>拼音詞例以四縣腔示範；切換腔調供創作標示與語音提示使用。</span><span class="dict-arrows">↗</span></div></section>
+        <section class="studio-panel panel" id="studio" aria-labelledby="studioTitle"><div class="panel-head"><div><span class="mini-label">IDEA GENERATOR</span><h3 id="studioTitle">靈感工坊</h3></div><button id="generateBtn" class="refresh-btn" title="重新生成靈感" aria-label="重新生成靈感">↻</button></div><div class="controls"><label>故事主題<select id="themeSelect"><option>回家的路</option><option>山林與風</option><option>青春與約定</option><option>夜市散步</option><option>田野四季</option><option>老街記憶</option></select></label><label>音樂風格<select id="genreSelect"><option>客語 City Pop</option><option>山歌民謠</option><option>Lo-fi 暖聲</option><option>抒情搖滾</option><option>Indie Folk</option><option>Neo Soul</option></select></label><label>情緒色彩<select id="moodSelect"><option>溫柔懷念</option><option>輕快明亮</option><option>安靜思念</option><option>自由奔放</option><option>微醺浪漫</option></select></label><label>演唱腔調<select id="songDialect"><option>四縣腔</option><option>海陸腔</option><option>大埔腔</option><option>饒平腔</option><option>詔安腔</option></select></label></div><div class="inspiration" id="inspiration"><div class="song-title-row"><span class="mini-label">SONG TITLE / 01</span><button id="saveBtn" class="save-btn" aria-label="收藏創作靈感">♡</button></div><h4 id="songTitle">轉屋下个路</h4><p class="title-translation" id="songTranslation">回家的路，在風裡慢慢亮起來</p><div class="lyric-block"><div class="lyric-label"><span>VERSE 01 <b>主歌</b></span><span>⌁</span></div><p id="verseLyric"></p><p class="romanization" id="verseRoman"></p><p class="translation" id="verseTranslation"></p></div><div class="lyric-block chorus"><div class="lyric-label"><span>CHORUS <b>副歌</b></span><span>⌁</span></div><p id="chorusLyric"></p><p class="romanization" id="chorusRoman"></p><p class="translation" id="chorusTranslation"></p></div><div class="word-chips" id="inspiredWords"></div><div class="disclaimer">✳ 歌詞為創作靈感草稿，客語用法與腔調請由母語者協助潤飾。</div></div></section>
+        <section class="prompt-panel panel" id="prompt" aria-labelledby="promptTitle"><div class="panel-head"><div><span class="mini-label">MUSIC DIRECTION</span><h3 id="promptTitle">AI 音樂 Prompt</h3></div><span class="spark-icon">✳</span></div><div class="prompt-settings"><label>人聲質感<select id="vocalSelect"><option>溫暖中性獨唱</option><option>清亮女聲獨唱</option><option>厚實男聲獨唱</option><option>男女對唱</option><option>輕柔合唱</option></select></label><label>節奏速度<select id="tempoSelect"><option>中慢板 · 88 BPM</option><option>輕快 · 112 BPM</option><option>慢板 · 72 BPM</option><option>律動 · 100 BPM</option></select></label></div><div class="prompt-tabs" role="tablist"><button class="prompt-tab active" data-tab="english" role="tab" aria-selected="true">ENGLISH PROMPT</button><button class="prompt-tab" data-tab="chinese" role="tab" aria-selected="false">中文摘要</button></div><div class="prompt-output"><span class="prompt-tag">SUNO / UDIO READY</span><pre id="promptText" aria-live="polite"></pre></div><button class="copy-btn" id="copyBtn"><span>複製音樂 Prompt</span><span class="copy-icon">▢</span></button><div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div><div class="prompt-tip"><span>✦</span> 可直接貼入 Suno、Udio 等音樂生成工具</div></section>
+      </div>
+    </section>
+    <section class="bottom-strip"><span>聲音住在土地，也住在每個人的記憶裡。</span><span>LANGUAGE IS A PLACE WE CARRY <b>✳</b></span></section>
+  </main>
+  <footer><a href="#top" class="footer-brand">山歌研究所 <span>SONGLAB</span></a><span>詞例為創作展示 · <a href="https://elearning.hakka.gov.tw/hakka/pinyin" target="_blank" rel="noreferrer">拼音方案說明 ↗</a> · <a href="https://ecenter8.moe.gov.tw/" target="_blank" rel="noreferrer">教育部客語辭典 ↗</a></span><span>MADE WITH CARE IN TAIWAN · <span id="year"></span></span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="vocab-cards.js"></script>
+</body>
+</html>
