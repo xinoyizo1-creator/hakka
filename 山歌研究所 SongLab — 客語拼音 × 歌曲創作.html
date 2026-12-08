@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- saved from url=(0094)file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="查詢客語拼音、探索腔調詞彙，並把生活靈感寫成客語歌曲與 AI 音樂提示詞。">
+  <title>山歌研究所 SongLab — 客語拼音 × 歌曲創作</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./山歌研究所 SongLab — 客語拼音 × 歌曲創作_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./山歌研究所 SongLab — 客語拼音 × 歌曲創作_files/styles.css">
+  <link rel="stylesheet" href="./山歌研究所 SongLab — 客語拼音 × 歌曲創作_files/vocab-cards.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html#top" aria-label="山歌研究所首頁"><span class="brand-mark">山</span><span>山歌研究所<small>SONGLAB · HAKKA CREATIVE STUDIO</small></span></a>
+    <nav class="main-nav" aria-label="主要導覽"><a class="active" href="file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html#dictionary">拼音字典</a><a href="file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html#studio">創作工坊</a><a href="file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html#prompt">AI Prompt</a></nav>
+    <div class="top-actions"><span class="live-dot"></span><span class="build-status">STATIC · READY TO DEPLOY</span><span class="saved-count"><span id="savedCount">0</span> 已收藏</span><button id="exportBtn" class="export-btn">匯出筆記 <span>↗</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span></span> HAKKA LANGUAGE × MUSIC</div><h1>讓客語的聲音，<br><em>唱進新的地方。</em></h1><p>從一個詞開始，找到你的旋律。查拼音、玩靈感，<br class="desktop-only">把想說的話變成一首歌。</p><div class="hero-cta"><a href="file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html#dictionary" class="primary-btn">開始探索 <span>↓</span></a><span class="hero-note">詞彙、靈感、旋律，一處完成。</span></div></div>
+      <div class="hero-art" aria-label="山巒與音樂波形插畫"><div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-caption">唱一段山个故事<br><b>SING A STORY HOME</b></span><span class="art-coord">24°48' N<br>121°00' E</span></div>
+      <div class="hero-index">01 <span>—</span> 03</div>
+    </section>
+    <section class="workspace" id="dictionary">
+      <div class="section-heading"><div><span class="section-kicker">01 / DISCOVER</span><h2>先從一個詞開始<span class="heading-dot">.</span></h2><p>聽見詞語裡的風景，讓它成為你的下一句歌詞。</p></div><div class="dialect-wrap"><label for="dialectSelect">目前腔調</label><select id="dialectSelect" aria-label="選擇客語腔調"><option value="四縣">四縣腔</option><option value="海陸">海陸腔</option><option value="大埔">大埔腔</option><option value="饒平">饒平腔</option><option value="詔安">詔安腔</option></select><span class="select-arrow">⌄</span></div></div>
+      <div class="columns">
+        <section class="dictionary-panel panel" aria-labelledby="dictTitle"><div class="panel-head"><div><span class="mini-label">WORD FINDER</span><h3 id="dictTitle">客語拼音對照</h3></div><span class="result-total"><b id="resultCount">08</b> WORDS</span></div><label class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="搜尋漢字、拼音或意思…" aria-label="搜尋詞彙"><kbd>⌘ K</kbd></label><div class="filter-row" role="group" aria-label="詞彙分類"><button class="filter active" data-category="全部">全部 <span>08</span></button><button class="filter" data-category="自然">自然</button><button class="filter" data-category="情感">情感</button><button class="filter" data-category="生活">生活</button></div><div class="word-list" id="wordList" aria-live="polite"></div><div class="dict-foot"><span>拼音詞例以四縣腔示範；切換腔調供創作標示與語音提示使用。</span><span class="dict-arrows">↗</span></div></section>
+        <section class="studio-panel panel" id="studio" aria-labelledby="studioTitle"><div class="panel-head"><div><span class="mini-label">IDEA GENERATOR</span><h3 id="studioTitle">靈感工坊</h3></div><button id="generateBtn" class="refresh-btn" title="重新生成靈感" aria-label="重新生成靈感">↻</button></div><div class="controls"><label>故事主題<select id="themeSelect"><option>回家的路</option><option>山林與風</option><option>青春與約定</option><option>夜市散步</option><option>田野四季</option><option>老街記憶</option></select></label><label>音樂風格<select id="genreSelect"><option>客語 City Pop</option><option>山歌民謠</option><option>Lo-fi 暖聲</option><option>抒情搖滾</option><option>Indie Folk</option><option>Neo Soul</option></select></label><label>情緒色彩<select id="moodSelect"><option>溫柔懷念</option><option>輕快明亮</option><option>安靜思念</option><option>自由奔放</option><option>微醺浪漫</option></select></label><label>演唱腔調<select id="songDialect"><option>四縣腔</option><option>海陸腔</option><option>大埔腔</option><option>饒平腔</option><option>詔安腔</option></select></label></div><div class="inspiration" id="inspiration"><div class="song-title-row"><span class="mini-label">SONG TITLE / 01</span><button id="saveBtn" class="save-btn" aria-label="收藏創作靈感">♡</button></div><h4 id="songTitle">轉屋下个路</h4><p class="title-translation" id="songTranslation">回家的路，在風裡慢慢亮起來</p><div class="lyric-block"><div class="lyric-label"><span>VERSE 01 <b>主歌</b></span><span>⌁</span></div><p id="verseLyric"></p><p class="romanization" id="verseRoman"></p><p class="translation" id="verseTranslation"></p></div><div class="lyric-block chorus"><div class="lyric-label"><span>CHORUS <b>副歌</b></span><span>⌁</span></div><p id="chorusLyric"></p><p class="romanization" id="chorusRoman"></p><p class="translation" id="chorusTranslation"></p></div><div class="word-chips" id="inspiredWords"></div><div class="disclaimer">✳ 歌詞為創作靈感草稿，客語用法與腔調請由母語者協助潤飾。</div></div></section>
+        <section class="prompt-panel panel" id="prompt" aria-labelledby="promptTitle"><div class="panel-head"><div><span class="mini-label">MUSIC DIRECTION</span><h3 id="promptTitle">AI 音樂 Prompt</h3></div><span class="spark-icon">✳</span></div><div class="prompt-settings"><label>人聲質感<select id="vocalSelect"><option>溫暖中性獨唱</option><option>清亮女聲獨唱</option><option>厚實男聲獨唱</option><option>男女對唱</option><option>輕柔合唱</option></select></label><label>節奏速度<select id="tempoSelect"><option>中慢板 · 88 BPM</option><option>輕快 · 112 BPM</option><option>慢板 · 72 BPM</option><option>律動 · 100 BPM</option></select></label></div><div class="prompt-tabs" role="tablist"><button class="prompt-tab active" data-tab="english" role="tab" aria-selected="true">ENGLISH PROMPT</button><button class="prompt-tab" data-tab="chinese" role="tab" aria-selected="false">中文摘要</button></div><div class="prompt-output"><span class="prompt-tag">SUNO / UDIO READY</span><pre id="promptText" aria-live="polite"></pre></div><button class="copy-btn" id="copyBtn"><span>複製音樂 Prompt</span><span class="copy-icon">▢</span></button><div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div><div class="prompt-tip"><span>✦</span> 可直接貼入 Suno、Udio 等音樂生成工具</div></section>
+      </div>
+    </section>
+    <section class="vocab-section" id="vocab-cards" aria-labelledby="vocabTitle">
+      <div class="vocab-heading">
+        <div>
+          <span class="section-kicker">02 / LEARN A WORD</span>
+          <h2 id="vocabTitle">客語基礎詞彙卡<span class="heading-dot">.</span></h2>
+          <p>翻開一張卡，認識一個能帶進生活或歌詞的客語詞。</p>
+        </div>
+        <label class="vocab-search"><span aria-hidden="true">⌕</span><input id="vocabSearch" type="search" placeholder="找詞語或意思…" aria-label="搜尋基礎詞彙卡"></label>
+      </div>
+      <div class="vocab-filters" role="group" aria-label="基礎詞彙分類">
+        <button class="vocab-filter active" data-vocab-group="全部" aria-pressed="true">全部</button>
+        <button class="vocab-filter" data-vocab-group="日常" aria-pressed="false">日常</button>
+        <button class="vocab-filter" data-vocab-group="生活" aria-pressed="false">生活</button>
+        <button class="vocab-filter" data-vocab-group="情感" aria-pressed="false">情感</button>
+        <button class="vocab-filter" data-vocab-group="自然" aria-pressed="false">自然</button>
+        <button class="vocab-filter" data-vocab-group="文化" aria-pressed="false">文化</button>
+        <span class="vocab-count" id="vocabCount" aria-live="polite">13 張卡片</span>
+      </div>
+      <div class="vocab-grid" id="vocabGrid" aria-live="polite">
+      <article class="vocab-card" data-card="0">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開𠊎詞彙卡">
+          <span class="vocab-card-top"><span>日常</span><span>WORD 01</span></span>
+          <span class="vocab-word">𠊎</span>
+          <span class="vocab-roman">ngaiˇ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>我、自己</strong>
+          <p>用來介紹自己，也常出現在日常對話。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="𠊎">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="𠊎" aria-label="朗讀𠊎漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="1">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開你詞彙卡">
+          <span class="vocab-card-top"><span>日常</span><span>WORD 02</span></span>
+          <span class="vocab-word">你</span>
+          <span class="vocab-roman">ngiˇ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>你</strong>
+          <p>和熟悉的人交談時會用到的稱呼。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="你">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="你" aria-label="朗讀你漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="2">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開好詞彙卡">
+          <span class="vocab-card-top"><span>日常</span><span>WORD 03</span></span>
+          <span class="vocab-word">好</span>
+          <span class="vocab-roman">hoˋ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>好、很好</strong>
+          <p>可以表達肯定，也常和其他詞組合使用。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="好">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="好" aria-label="朗讀好漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="3">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開食詞彙卡">
+          <span class="vocab-card-top"><span>生活</span><span>WORD 04</span></span>
+          <span class="vocab-word">食</span>
+          <span class="vocab-roman">siidˋ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>吃、食物</strong>
+          <p>和飲食有關的基本動詞。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="食">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="食" aria-label="朗讀食漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="4">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開水詞彙卡">
+          <span class="vocab-card-top"><span>生活</span><span>WORD 05</span></span>
+          <span class="vocab-word">水</span>
+          <span class="vocab-roman">suiˋ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>水</strong>
+          <p>生活中常見的自然與飲用水。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="水">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="水" aria-label="朗讀水漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="5">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開屋下詞彙卡">
+          <span class="vocab-card-top"><span>生活</span><span>WORD 06</span></span>
+          <span class="vocab-word">屋下</span>
+          <span class="vocab-roman">vugˋ haˊ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>家、家裡</strong>
+          <p>也帶有回家、家人與歸屬感的意象。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="屋下">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="屋下" aria-label="朗讀屋下漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="6">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開心肝詞彙卡">
+          <span class="vocab-card-top"><span>情感</span><span>WORD 07</span></span>
+          <span class="vocab-word">心肝</span>
+          <span class="vocab-roman">simˊ gonˊ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>心、心裡珍惜的人</strong>
+          <p>常用來表達情感與親近。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="心肝">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="心肝" aria-label="朗讀心肝漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="7">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開愛詞彙卡">
+          <span class="vocab-card-top"><span>情感</span><span>WORD 08</span></span>
+          <span class="vocab-word">愛</span>
+          <span class="vocab-roman">oiˋ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>愛、喜歡</strong>
+          <p>可以用來寫親情、友情或對故鄉的情感。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="愛">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="愛" aria-label="朗讀愛漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="8">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開山詞彙卡">
+          <span class="vocab-card-top"><span>自然</span><span>WORD 09</span></span>
+          <span class="vocab-word">山</span>
+          <span class="vocab-roman">sanˊ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>山</strong>
+          <p>山巒、山路與家鄉景色都能成為歌詞意象。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="山">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="山" aria-label="朗讀山漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="9">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開風詞彙卡">
+          <span class="vocab-card-top"><span>自然</span><span>WORD 10</span></span>
+          <span class="vocab-word">風</span>
+          <span class="vocab-roman">fungˊ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>風</strong>
+          <p>可寫季節、遠行，也可比喻消息與思念。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="風">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="風" aria-label="朗讀風漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="10">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開日頭詞彙卡">
+          <span class="vocab-card-top"><span>自然</span><span>WORD 11</span></span>
+          <span class="vocab-word">日頭</span>
+          <span class="vocab-roman">ngitˋ teuˇ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>太陽</strong>
+          <p>可描寫白天、日常和田野的光線。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="日頭">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="日頭" aria-label="朗讀日頭漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="11">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開月光詞彙卡">
+          <span class="vocab-card-top"><span>自然</span><span>WORD 12</span></span>
+          <span class="vocab-word">月光</span>
+          <span class="vocab-roman">ngiedˋ gongˊ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>月光</strong>
+          <p>很適合用來描寫夜晚、等待或想念。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="月光">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="月光" aria-label="朗讀月光漢字提示">♪</button>
+          </div>
+        </div>
+      </article>
+      <article class="vocab-card" data-card="12">
+        <button class="vocab-face" type="button" aria-expanded="false" aria-label="翻開山歌詞彙卡">
+          <span class="vocab-card-top"><span>文化</span><span>WORD 13</span></span>
+          <span class="vocab-word">山歌</span>
+          <span class="vocab-roman">sanˊ goˊ</span>
+          <span class="vocab-flip-hint">點一下看意思 <b>↗</b></span>
+        </button>
+        <div class="vocab-back" hidden="">
+          <span class="vocab-meaning-label">MEANING / 意思</span>
+          <strong>山歌</strong>
+          <p>山歌是客家音樂文化中常見的歌唱形式。</p>
+          <div class="vocab-actions">
+            <button type="button" class="vocab-add" data-add-word="山歌">＋ 加入創作</button>
+            <button type="button" class="vocab-speak" data-speak-word="山歌" aria-label="朗讀山歌漢字提示">♪</button>
+          </div>
+        </div>
+      </article></div>
+      <p class="vocab-note">拼音為四縣腔入門示例，僅供創作與認字參考；腔調、地區及個人讀音可能不同，請以母語者或教育部辭典校訂為準。</p>
+    </section>
+    <section class="bottom-strip"><span>聲音住在土地，也住在每個人的記憶裡。</span><span>LANGUAGE IS A PLACE WE CARRY <b>✳</b></span></section>
+  </main>
+  <footer><a href="file:///C:/Users/USER/.codex/.chatgpt-projects/g-p-6b17beea7a3881918d13318b7bfedafd/index.html#top" class="footer-brand">山歌研究所 <span>SONGLAB</span></a><span>詞例為創作展示 · <a href="https://elearning.hakka.gov.tw/hakka/pinyin" target="_blank" rel="noreferrer">拼音方案說明 ↗</a> · <a href="https://ecenter8.moe.gov.tw/" target="_blank" rel="noreferrer">教育部客語辭典 ↗</a></span><span>MADE WITH CARE IN TAIWAN · <span id="year"></span></span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./山歌研究所 SongLab — 客語拼音 × 歌曲創作_files/app.js"></script>
+  <script src="./山歌研究所 SongLab — 客語拼音 × 歌曲創作_files/vocab-cards.js"></script>
+
+
+</body></html>
